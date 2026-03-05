@@ -1,5 +1,10 @@
 import { prisma } from "../lib/prisma.js";
 
+/**
+ * fetches a game block with given block id and game id
+ * @param {{id: number, gameId: number}} param0 
+ * @returns 
+ */
 async function getBlock({ id, gameId }) {
     return await prisma.block.findUnique({
         where: {
@@ -13,6 +18,11 @@ async function getBlock({ id, gameId }) {
     });
 }
 
+/**
+ * deletes a game block with given block id and game id
+ * @param {{id: number, gameId: number}} param0 
+ * @returns 
+ */
 async function deleteBlock({ id, gameId }) {
     return await prisma.block.delete({
         where: {
@@ -21,6 +31,11 @@ async function deleteBlock({ id, gameId }) {
     });
 }
 
+/**
+ * updates a game block with new content
+ * @param {{id: number, content: string, content2: string, gameId: number}} param0 
+ * @returns 
+ */
 async function updateBlock({ id, content, content2, gameId }) {
     return await prisma.block.update({
         where: {

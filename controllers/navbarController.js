@@ -2,6 +2,14 @@ import { updateNavbarData, getMapData } from "../db/navbarQueries.js";
 
 import db from "../db/navbarQueries.js";
 
+/**@import {Request, Response, NextFunction} from "express" */
+
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ * @returns 
+ */
 export async function getNavbarData(req, res) {
     console.log("yo");
     try {
@@ -17,12 +25,22 @@ export async function getNavbarData(req, res) {
     }
 }
 
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ */
 export async function getMapDataFromDB(req, res) {
     console.log("fetching data...\n");
     const result = await getMapData();
     res.status(200).json(result);
 }
 
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ */
 export async function getNavbar(req, res) {
     console.log("hi");
     console.log("received get navbar request");

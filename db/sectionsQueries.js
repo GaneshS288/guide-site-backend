@@ -1,5 +1,11 @@
 import { prisma } from "../lib/prisma.js"
 
+/**
+ * 
+ * @param {string} title 
+ * @param {number} gameId 
+ * @returns 
+ */
 export default async function createSectionRecord(title, gameId){
 
     return await prisma.section.create({
@@ -10,6 +16,11 @@ export default async function createSectionRecord(title, gameId){
     })
 }
 
+/**
+ * 
+ * @param {number} sectionId 
+ * @returns 
+ */
 export async function getGameWithSectionId(sectionId){
     return await prisma.section.findUnique({
         where:{
@@ -21,7 +32,11 @@ export async function getGameWithSectionId(sectionId){
     })
 }
 
-
+/**
+ * 
+ * @param {number} id 
+ * @returns 
+ */
 export async function deleteSectionRecord(id){
     return await prisma.section.delete({
         where:{
@@ -30,6 +45,12 @@ export async function deleteSectionRecord(id){
     })
 }
 
+/**
+ * 
+ * @param {number} id 
+ * @param {string} title 
+ * @returns 
+ */
 export async function renameSectionRecord(id, title){
     return await prisma.section.update({
         where:{
@@ -41,6 +62,11 @@ export async function renameSectionRecord(id, title){
     })
 }
 
+/**
+ * 
+ * @param {number[]} sectionOrder 
+ * @param {number} gameId 
+ */
 export async function updateSectionOrder(sectionOrder, gameId) {
     await prisma.$transaction(
         sectionOrder.map((sectionId, index) =>
@@ -55,6 +81,11 @@ export async function updateSectionOrder(sectionOrder, gameId) {
     );
 }
 
+/**
+ * 
+ * @param {number} gameId 
+ * @returns 
+ */
 export async function getAllSectionsByGame(gameId) {
     return await prisma.section.findMany({
         where: { gameId },
@@ -63,6 +94,11 @@ export async function getAllSectionsByGame(gameId) {
     });
 }
 
+/**
+ * 
+ * @param {{pageId:number, sectionId: number}} param0 
+ * @returns 
+ */
 export async function changePageSectionRecord({ pageId, sectionId }) {
     return await prisma.page.update({
         where: { id: pageId },

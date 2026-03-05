@@ -1,5 +1,11 @@
+import { Prisma } from "../generated/prisma/index.js";
 import { prisma } from "../lib/prisma.js";
 
+/**
+ *
+ * @param {number} gameId
+ * @returns
+ */
 async function getPages(gameId) {
     return await prisma.page.findMany({
         where: {
@@ -8,6 +14,11 @@ async function getPages(gameId) {
     });
 }
 
+/**
+ *
+ * @param {{title: string, gameId: number, sectionId: number}} param0
+ * @returns
+ */
 async function createPage({ title, gameId, sectionId }) {
     // Null slugs can cause errors, so we replace them with a default value
     // that can be changed later
@@ -26,6 +37,11 @@ async function createPage({ title, gameId, sectionId }) {
     });
 }
 
+/**
+ *
+ * @param {{title: string, gameId: number}} param0
+ * @returns
+ */
 async function checkPagesForTitle({ title, gameId }) {
     const result = await prisma.page.findFirst({
         where: {
@@ -37,6 +53,12 @@ async function checkPagesForTitle({ title, gameId }) {
     return result !== null;
 }
 
+/**
+ *
+ * @param {number} id
+ * @param {number} gameId
+ * @returns
+ */
 async function checkPageById(id, gameId) {
     const result = await prisma.page.findUnique({
         where: { id, gameId },
@@ -45,6 +67,12 @@ async function checkPageById(id, gameId) {
     return result !== null;
 }
 
+/**
+ *
+ * @param {number} id
+ * @param {number} gameId
+ * @returns
+ */
 async function deletePageById(id, gameId) {
     console.log(id, gameId);
     return await prisma.page.delete({
@@ -55,6 +83,11 @@ async function deletePageById(id, gameId) {
     });
 }
 
+/**
+ *
+ * @param {{id?: number, title?: string, slug?: string, gameId?: number, sort?: number}} param0
+ * @returns
+ */
 async function updatePage({ id, title, slug, gameId, sort } = {}) {
     return await prisma.page.update({
         where: {
@@ -69,6 +102,11 @@ async function updatePage({ id, title, slug, gameId, sort } = {}) {
     });
 }
 
+/**
+ * 
+ * @param {number} id 
+ * @returns 
+ */
 async function getPage(id) {
     return await prisma.page.findUnique({
         where: {
@@ -77,6 +115,11 @@ async function getPage(id) {
     });
 }
 
+/**
+ * 
+ * @param {number} pageId 
+ * @returns 
+ */
 async function getPageBlocks(pageId) {
     if (pageId == undefined || pageId == null) {
         return null;
@@ -91,6 +134,11 @@ async function getPageBlocks(pageId) {
     });
 }
 
+/**
+ * 
+ * @param {{slug: string}} param0 
+ * @returns 
+ */
 async function getPageBySlugWithNoGame({ slug }) {
     return await prisma.page.findFirst({
         where: { slug, gameId: undefined },
@@ -103,6 +151,11 @@ async function getPagesWithoutGame() {
     });
 }
 
+/**
+ * 
+ * @param {{slug: string, gameId: number}} param0 
+ * @returns 
+ */
 async function getPageBySlugAndGameId({ slug, gameId }) {
     return await prisma.page.findUnique({
         where: {
@@ -114,6 +167,11 @@ async function getPageBySlugAndGameId({ slug, gameId }) {
     });
 }
 
+/**
+ * 
+ * @param {{slug: string, gameId: number}} param0 
+ * @returns 
+ */
 async function getPageBlocksBySlugAndGameId({ slug, gameId }) {
     return await prisma.block.findMany({
         where: {
@@ -128,6 +186,11 @@ async function getPageBlocksBySlugAndGameId({ slug, gameId }) {
     });
 }
 
+/**
+ * 
+ * @param {{pageId: number, order: number, type: string}} param0 
+ * @returns 
+ */
 async function createBlockForPage({ pageId, order, type }) {
     return await prisma.block.create({
         data: {
@@ -138,6 +201,12 @@ async function createBlockForPage({ pageId, order, type }) {
     });
 }
 
+/**
+ * 
+ * @param {number} pageId 
+ * @param {number} order 
+ * @returns 
+ */
 async function offsetBlockOrderForPage(pageId, order) {
     return await prisma.block.updateMany({
         where: {
@@ -154,6 +223,11 @@ async function offsetBlockOrderForPage(pageId, order) {
     });
 }
 
+/**
+ * 
+ * @param {number[]} pageOrder 
+ * @param {number} sectionId 
+ */
 async function updatePageOrder(pageOrder, sectionId) {
     await prisma.$transaction(
         pageOrder.map((pageId, index) =>
@@ -163,8 +237,8 @@ async function updatePageOrder(pageOrder, sectionId) {
                     sectionId: sectionId,
                 },
                 data: { sort: index },
-            })
-        )
+            }),
+        ),
     );
 }
 

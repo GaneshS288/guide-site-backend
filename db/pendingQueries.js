@@ -1,5 +1,11 @@
 import { prisma } from "../lib/prisma.js";
+/**@import {PendingOperationType, Prisma, ReviewStatus} from "../generated/prisma"*/
 
+/**
+ * 
+ * @param {Prisma.PendingBlockCreateManyInput} param0 
+ * @returns 
+ */
 async function createPendingBlock({
     blockId,
     content,
@@ -18,6 +24,11 @@ async function createPendingBlock({
     });
 }
 
+/**
+ * 
+ * @param {number} id 
+ * @returns 
+ */
 async function getPendingBlock(id) {
     return await prisma.pendingBlock.findUnique({
         where: { id },
@@ -29,6 +40,11 @@ async function getPendingBlock(id) {
     });
 }
 
+/**
+ * 
+ * @param {ReviewStatus} status 
+ * @returns 
+ */
 async function getPendingBlocks(status = "PENDING") {
     return await prisma.pendingBlock.findMany({
         where: { status },
@@ -40,6 +56,12 @@ async function getPendingBlocks(status = "PENDING") {
     });
 }
 
+/**
+ * 
+ * @param {number} id 
+ * @param {Prisma.PendingBlockUpdateInput} data 
+ * @returns 
+ */
 async function updatePendingBlock(id, data) {
     return await prisma.pendingBlock.update({
         where: { id },
@@ -47,12 +69,23 @@ async function updatePendingBlock(id, data) {
     });
 }
 
+/**
+ * 
+ * @param {number} id 
+ * @returns 
+ */
 async function deletePendingBlock(id) {
     return await prisma.pendingBlock.delete({
         where: { id },
     });
 }
 
+/**
+ * 
+ * @param {number} blockId 
+ * @param {PendingOperationType} operation 
+ * @returns 
+ */
 async function findPendingBlockByBlockIdAndOperation(blockId, operation) {
     return await prisma.pendingBlock.findFirst({
         where: {

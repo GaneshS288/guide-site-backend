@@ -1,11 +1,23 @@
 import db from "../db/gameQueries.js";
+/**@import {Request, Response, NextFunction} from "express" */
 
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ */
 async function getGames(req, res) {
     console.log("Fetching list of games");
     const games = await db.getGames();
     res.send(games);
 }
 
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ * @returns 
+ */
 async function getGameByTitle(req, res) {
     console.log("Fetching game by title");
     const slug = req.params.gameSlug;
@@ -19,6 +31,11 @@ async function getGameByTitle(req, res) {
     res.send(game);
 }
 
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ */
 async function getGame(req, res) {
     const { gameId } = req.params;
     const game = await db.getGame({ id: +gameId });
@@ -27,6 +44,12 @@ async function getGame(req, res) {
     res.send(game);
 }
 
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ * @returns 
+ */
 async function postGame(req, res) {
     console.log("adding game");
     if (req.body.title == undefined) {
@@ -38,6 +61,11 @@ async function postGame(req, res) {
     res.status(200).send(game);
 }
 
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ */
 async function updateGame(req, res) {
     console.log("Updating game");
     const id = +req.params.gameId;
@@ -50,12 +78,23 @@ async function updateGame(req, res) {
     res.send(result);
 }
 
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ */
 async function getChecklists(req, res) {
     const gameId = +req.params.gameId;
     const checklists = await db.getChecklists(gameId);
     res.send(checklists);
 }
 
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ * @returns 
+ */
 async function postChecklist(req, res) {
     if (req.body.title == undefined) {
         res.status(400).send("Bad Request: Title value is undefined");
@@ -69,6 +108,11 @@ async function postChecklist(req, res) {
     res.status(200).send(checklist);
 }
 
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ */
 async function getChecklistItems(req, res) {
     const checklistId = +req.params.checklistId;
     const checklistItems = await db.getChecklistItems(checklistId);
@@ -76,6 +120,11 @@ async function getChecklistItems(req, res) {
     res.status(200).send(checklistItems);
 }
 
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ */
 async function postChecklistItem(req, res) {
     const title = req.body.title;
     const checklistId = +req.params.checklistId;
@@ -88,12 +137,22 @@ async function postChecklistItem(req, res) {
     res.send(result);
 }
 
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ */
 async function getChecklistItem(req, res) {
     const id = +req.params.id;
     const result = await db.getChecklistItem(id);
     res.send(result);
 }
 
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ */
 async function updateChecklistItem(req, res) {
     const json = req.body;
     const itemId = +req.params.itemId;
@@ -106,12 +165,22 @@ async function updateChecklistItem(req, res) {
     res.send(result);
 }
 
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ */
 async function getTags(req, res) {
     const tags = await db.getTags();
     console.log(tags);
     res.send(tags);
 }
 
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ */
 async function postTag(req, res) {
     const title = req.params.tagTitle;
     console.log(title);
@@ -120,6 +189,11 @@ async function postTag(req, res) {
     res.send(result);
 }
 
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ */
 async function deleteItemAndTagConnection(req, res) {
     const itemId = +req.params.itemId;
     const tagId = +req.params.tagId;

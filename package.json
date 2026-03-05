@@ -26,6 +26,7 @@
         "@prisma/adapter-pg": "^7.0.1",
         "@prisma/client": "^7.0.1",
         "@quixo3/prisma-session-store": "^3.1.13",
+        "@types/express-session": "^1.18.2",
         "bcryptjs": "^3.0.3",
         "cors": "^2.8.5",
         "dotenv": "^17.2.3",
@@ -38,7 +39,13 @@
         "passport-local": "^1.0.0"
     },
     "devDependencies": {
+        "@types/cors": "^2.8.19",
+        "@types/express": "^5.0.6",
+        "@types/multer": "^2.0.0",
+        "@types/multer-s3": "^3.0.3",
         "@types/node": "^24.10.1",
+        "@types/passport": "^1.0.17",
+        "@types/passport-local": "^1.0.38",
         "@types/pg": "^8.15.6",
         "prisma": "^7.0.1",
         "tsx": "^4.21.0",

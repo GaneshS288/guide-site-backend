@@ -7,6 +7,14 @@ import createSectionRecord, {
     changePageSectionRecord
 } from "../db/sectionsQueries.js";
 
+/**@import {Request, Response} from "express" */
+
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ * @returns 
+ */
 export default async function createSection(req, res) {
     const { title, gameId, order } = req.body;
     console.log(title, gameId, "is the section data");
@@ -24,6 +32,11 @@ export default async function createSection(req, res) {
     }
 }
 
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ */
 export async function changePageSection(req, res) {
     const sectionId = req.body.sectionId;
     const pageId = +req.params.id;
@@ -34,7 +47,11 @@ export async function changePageSection(req, res) {
     res.send(result);
 }
 
-
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ */
 export async function deleteSection(req, res) {
     const sectionId = Number(req.params.id);
     console.log(sectionId, "is the ID to be deleted");
@@ -47,6 +64,11 @@ export async function deleteSection(req, res) {
     }
 }
 
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ */
 export async function renameSection(req, res) {
     const sectionId = Number(req.params.id);
     const title = req.body.title;
@@ -59,6 +81,12 @@ export async function renameSection(req, res) {
     }
 }
 
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ * @returns 
+ */
 export async function reorderSection(req, res) {
     try {
         const { gameId, sectionOrder } = req.body;

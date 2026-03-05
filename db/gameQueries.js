@@ -1,9 +1,15 @@
+import { Prisma } from "../generated/prisma/index.js";
 import { prisma } from "../lib/prisma.js";
 
 async function getGames() {
     return await prisma.game.findMany();
 }
 
+/**
+ *
+ * @param {{id: number}} param0
+ * @returns
+ */
 async function getGame({ id }) {
     return await prisma.game.findUnique({
         where: {
@@ -12,12 +18,22 @@ async function getGame({ id }) {
     });
 }
 
+/**
+ *
+ * @param {{slug: string}} param0
+ * @returns
+ */
 async function getGameBySlug({ slug }) {
     return await prisma.game.findFirst({
         where: { slug },
     });
 }
 
+/**
+ *
+ * @param {string} title
+ * @returns
+ */
 async function createGame(title) {
     return await prisma.game.create({
         data: {
@@ -26,6 +42,11 @@ async function createGame(title) {
     });
 }
 
+/**
+ *
+ * @param {{title: string, id: number, slug: string, navbar: Record<string, string>}} param0
+ * @returns
+ */
 async function updateGame({ title, id, slug, navbar }) {
     return await prisma.game.update({
         where: {
@@ -39,6 +60,11 @@ async function updateGame({ title, id, slug, navbar }) {
     });
 }
 
+/**
+ *
+ * @param {number} gameId
+ * @returns
+ */
 async function getChecklists(gameId) {
     return await prisma.checklist.findMany({
         where: {
@@ -47,6 +73,12 @@ async function getChecklists(gameId) {
     });
 }
 
+/**
+ *
+ * @param {string} title
+ * @param {number} gameId
+ * @returns
+ */
 async function createChecklist(title, gameId) {
     return await prisma.checklist.create({
         data: {
@@ -56,6 +88,11 @@ async function createChecklist(title, gameId) {
     });
 }
 
+/**
+ *
+ * @param {number} checklistId
+ * @returns
+ */
 async function getChecklistItems(checklistId) {
     return await prisma.checklistItem.findMany({
         where: {
@@ -67,6 +104,12 @@ async function getChecklistItems(checklistId) {
     });
 }
 
+/**
+ *
+ * @param {string} title
+ * @param {number} checklistId
+ * @returns
+ */
 async function createChecklistItem(title, checklistId) {
     return await prisma.checklistItem.create({
         data: {
@@ -76,6 +119,11 @@ async function createChecklistItem(title, checklistId) {
     });
 }
 
+/**
+ *
+ * @param {number} id
+ * @returns
+ */
 async function getChecklistItem(id) {
     return await prisma.checklistItem.findUnique({
         where: {
@@ -87,6 +135,11 @@ async function getChecklistItem(id) {
     });
 }
 
+/**
+ * 
+ * @param {any} param0 
+ * @returns 
+ */
 async function updateChecklistItem({
     itemId,
     title,
@@ -119,12 +172,22 @@ async function getTags() {
     return await prisma.tag.findMany();
 }
 
+/**
+ * 
+ * @param {string} title 
+ * @returns 
+ */
 async function createTag(title) {
     return await prisma.tag.create({
         data: { title },
     });
 }
 
+/**
+ * 
+ * @param {{itemId: number, tagId: number}} param0 
+ * @returns 
+ */
 async function unlinkItemAndTag({ itemId, tagId }) {
     return await prisma.checklistItem.update({
         where: { id: itemId },

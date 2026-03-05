@@ -8,12 +8,24 @@ import {
 import db from "../db/filesQueries.js";
 import pendingDb from "../db/pendingQueries.js";
 
+/**@import {Request, Response, NextFunction} from "express" */
+
 const s3client = new S3Client({ region: "us-east-2" });
 
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ */
 async function checkCredentials(req, res) {
     res.send("hi");
 }
 
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ */
 async function createBucket(req, res) {
     const bucketName = "ldg-guides-images";
     const result = await s3client.send(
@@ -26,6 +38,11 @@ async function createBucket(req, res) {
 
 // path/blocks/:blockId/files
 
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ */
 async function uploadFile(req, res) {
     console.log("Upload file request received");
     const file = req.files[0];
@@ -68,6 +85,12 @@ async function uploadFile(req, res) {
     }
 }
 
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ * @returns 
+ */
 async function deleteBlockFiles(req, res) {
     console.log("Block files delete request: " + req.params.blockId);
     const blockId = +req.params.blockId;
@@ -132,6 +155,12 @@ async function deleteBlockFiles(req, res) {
     }
 }
 
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ * @returns 
+ */
 async function deleteFile(req, res) {
     const id = +req.params.id;
     const gameId = +req.params.gameId;
@@ -201,6 +230,12 @@ async function deleteFile(req, res) {
 
 // Replacing this with a script that just fetches file data from
 // prisma. I don't believe I need a dedicated download function
+
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ */
 async function downloadFile(req, res) {
     const { key } = req.body;
     console.log("Received file get request");

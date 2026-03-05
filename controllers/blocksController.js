@@ -1,6 +1,13 @@
 import db from "../db/blocksQueries.js";
 import pendingDb from "../db/pendingQueries.js";
 
+/**@import {Request, Response, NextFunction} from "express" */
+
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ */
 async function getBlock(req, res) {
     const blockId = +req.params.blockId;
     const gameId = +req.params.gameId;
@@ -10,6 +17,12 @@ async function getBlock(req, res) {
     res.send(result);
 }
 
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ * @returns 
+ */
 async function deleteBlock(req, res) {
     const id = +req.params.blockId;
     const gameId = +req.params.gameId;
@@ -46,6 +59,12 @@ async function deleteBlock(req, res) {
     }
 }
 
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ * @returns 
+ */
 async function updateBlock(req, res) {
     const id = +req.params.blockId;
     const gameId = +req.params.gameId;

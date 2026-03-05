@@ -3,7 +3,17 @@ import { validationResult } from "express-validator";
 import bcrypt from "bcryptjs";
 import passport from "passport";
 
-async function addUser(req, res) {
+/**@import {Request, Response, NextFunction} from "express" */
+/**@import {Role, User} from "../generated/prisma" */
+
+/**
+ * Controller for creating new user account.
+ * @param {Request} req
+ * @param {Response} res
+ * @param {NextFunction} next
+ * @returns
+ */
+async function addUser(req, res, next) {
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
         return res.status(400).json({
@@ -21,6 +31,8 @@ async function addUser(req, res) {
     }
 
     const hashed_password = await bcrypt.hash(password, 10);
+
+    /**@type {Role} */
     let role = "USER";
     if (adminSecret === process.env.ADMIN_SECRET) {
         role = "ADMIN";
@@ -35,6 +47,12 @@ async function addUser(req, res) {
     });
 }
 
+/**
+ * Controller that logs out (clears session) user.
+ * @param {Request} req
+ * @param {Response} res
+ * @param {NextFunction} next
+ */
 async function logout(req, res, next) {
     req.logout((err) => {
         if (err) {
@@ -44,33 +62,55 @@ async function logout(req, res, next) {
     });
 }
 
+/**
+ *
+ * @param {Request} req
+ * @param {Response} res
+ * @param {NextFunction} next
+ */
 function login(req, res, next) {
-    passport.authenticate("local", (err, user) => {
-        if (err) {
-            return next(err);
-        }
-        if (!user) {
-            return res.status(401).json({ message: "Authentication failed" });
-        }
-        req.logIn(user, (err) => {
+    passport.authenticate(
+        "local",
+        (/**@type {Error}*/ err, /**@type {User}*/ user) => {
             if (err) {
                 return next(err);
             }
-            return res.json({ message: "Successfully logged in" });
-        });
-    })(req, res, next);
+            if (!user) {
+                return res
+                    .status(401)
+                    .json({ message: "Authentication failed" });
+            }
+            req.logIn(user, (err) => {
+                if (err) {
+                    return next(err);
+                }
+                return res.json({ message: "Successfully logged in" });
+            });
+        },
+    )(req, res, next);
 }
 
+/**
+ * Controller for fetching a user from db.
+ * @param {Request} req 
+ * @param {Response} res 
+ */
 async function getUser(req, res) {
     if (req.user) {
         // Removes their password from the response for safety, even if its hashed
-        const { password, ...user } = req.user;
+        const { password, ...user } = (req.user);
         res.json(user);
     } else {
         res.status(401).json({ message: "Not logged in" });
     }
 }
 
+/**
+ * Controller for changing the user's role between EDITOR, USER and ADMIN.
+ * @param {Request} req 
+ * @param {Response} res 
+ * @returns 
+ */
 async function updateUserRole(req, res) {
     const userId = +req.params.userId;
     const { newRole } = req.body;
@@ -101,6 +141,11 @@ async function updateUserRole(req, res) {
     }
 }
 
+/**
+ * Controller that returns all users.
+ * @param {Request} req
+ * @param {Response} res
+ */
 async function getAllUsers(req, res) {
     try {
         const users = await db.getAllUsers();

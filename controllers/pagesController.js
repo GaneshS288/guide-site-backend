@@ -1,6 +1,14 @@
 import db from "../db/pagesQueries.js";
 import pendingDb from "../db/pendingQueries.js";
 
+/**@import {Request, Response, NextFunction} from "express" */
+/**@import {Block, Prisma, File} from "../generated/prisma" */
+
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ */
 async function getPages(req, res) {
     const gameId = +req.params.gameId;
     console.log("pages request received for gameId :" + gameId);
@@ -8,6 +16,12 @@ async function getPages(req, res) {
     res.send(result);
 }
 
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ * @returns 
+ */
 async function postPage(req, res) {
     const { title } = req.body;
     const gameId = +req.params.gameId;
@@ -35,6 +49,12 @@ async function postPage(req, res) {
     res.send(result);
 }
 
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ * @returns 
+ */
 async function deletePage(req, res) {
     const id = +req.params.pageId;
     const gameId = +req.params.gameId;
@@ -54,6 +74,11 @@ async function deletePage(req, res) {
 
 // this function is SOLELY for page title and slug update.
 // page section change will be handled in a different functions in sectionsController.js and sectionsQueries.js
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ */
 async function updatePage(req, res) {
     console.log("Received edit request");
     const id = +req.params.pageId;
@@ -67,11 +92,18 @@ async function updatePage(req, res) {
     res.send(result);
 }
 
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ */
 async function getNonGamePage(req, res) {
     console.log("\nReceived non game page request");
     console.log(req.params);
     const slug = req.params.pageSlug;
     const page = await db.getPageBySlugWithNoGame({ slug });
+
+    /**@type {Prisma.BlockGetPayload<{include: {files: true}}>[] | null} */
     let blocks = [];
     if (!!page) {
         console.log("Page not null");
@@ -86,6 +118,11 @@ async function getNonGamePage(req, res) {
     res.send({ page, blocks, notFound });
 }
 
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ */
 async function getNonGamePages(req, res) {
     console.log("\n Received request for non game pages");
     console.log(req.params);
@@ -95,6 +132,11 @@ async function getNonGamePages(req, res) {
     res.send(pages);
 }
 
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ */
 async function getPage(req, res) {
     console.log("Received page get request");
     console.log(req.params);
@@ -120,6 +162,11 @@ async function getPage(req, res) {
     res.send({ page, blocks, notFound });
 }
 
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ */
 async function createBlockForPage(req, res) {
     console.log("Received block creation request");
     const pageId = +req.params.pageId;
@@ -148,6 +195,11 @@ async function createBlockForPage(req, res) {
     }
 }
 
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ */
 async function updateBlocksForPage(req, res) {
     const pageId = +req.params.pageId;
     const updateType = req.body.type;
@@ -173,11 +225,23 @@ async function updateBlocksForPage(req, res) {
     }
 }
 
+/**
+ * WTF is this doing here?
+ * @param {number} pageId 
+ * @param {number} order 
+ * @returns 
+ */
 async function offsetBlockOrderForPage(pageId, order) {
     const result = await db.offsetBlockOrderForPage(pageId, order);
     return result;
 }
 
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ * @returns 
+ */
 export async function reorderPages(req, res) {
     try {
         const { sectionId, pageOrder } = req.body;

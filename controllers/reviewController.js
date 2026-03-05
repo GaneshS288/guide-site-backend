@@ -6,6 +6,13 @@ import { S3Client, DeleteObjectCommand } from "@aws-sdk/client-s3";
 
 const s3client = new S3Client({ region: "us-east-2" });
 
+/**@import {Request, Response} from "express"*/
+
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ */
 async function getAllPendingReviews(req, res) {
     try {
         const pendingReviews = await pendingDb.getPendingBlocks("PENDING");
@@ -16,6 +23,12 @@ async function getAllPendingReviews(req, res) {
     }
 }
 
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ * @returns 
+ */
 async function acceptReview(req, res) {
     const reviewId = +req.params.id;
     const { message } = req.body;
@@ -113,6 +126,12 @@ async function acceptReview(req, res) {
     }
 }
 
+/**
+ * 
+ * @param {Request} req 
+ * @param {Response} res 
+ * @returns 
+ */
 async function refuseReview(req, res) {
     const reviewId = +req.params.id;
     const { message } = req.body;
